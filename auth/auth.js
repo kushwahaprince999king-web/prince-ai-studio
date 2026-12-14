@@ -2,11 +2,15 @@
   "use strict";
 
   const DEFAULT_CREDENTIALS = {
-    username: "boss",
-    password: "BossPrince2026!"
+    username: "Prince Kushwaha",
+    password: "Prince777"
   };
   const CREDENTIALS_KEY = "princeStudioCredentials";
   const SESSION_KEY = "princeStudioAuthenticated";
+  const FAILED_ATTEMPTS_KEY = "princeStudioFailedAttempts";
+  const LOCKOUT_UNTIL_KEY = "princeStudioLockoutUntil";
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCKOUT_DURATION = 30 * 60 * 1000;
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const appBaseUrl = new URL("../", scriptUrl);
 
@@ -15,8 +19,18 @@
     if (stored) {
       try {
         const credentials = JSON.parse(stored);
-        if (credentials && typeof credentials.username === "string" && typeof credentials.password === "string") {
-          return credentials;
+        if (credentials && typeof credentials.password === "string") {
+          if (credentials.password === "BossPrince2026!") {
+            credentials.password = DEFAULT_CREDENTIALS.password;
+            localStorage.setItem(CREDENTIALS_KEY, JSON.stringify({
+              username: DEFAULT_CREDENTIALS.username,
+              password: credentials.password
+            }));
+          }
+          return {
+            username: DEFAULT_CREDENTIALS.username,
+            password: credentials.password
+          };
         }
       } catch (error) {
         console.error("Could not read saved studio credentials.", error);
@@ -29,7 +43,7 @@
   }
 
   function isAuthenticated() {
-    return localStorage.getItem(SESSION_KEY) === "true" || sessionStorage.getItem(SESSION_KEY) === "true";
+    return localStorage.getItem(SESSION_KEY) === "true";
   }
 
   function requireSession() {
@@ -70,22 +84,78 @@
     const form = document.getElementById("login-form");
     if (!form) return;
 
+    if (isAuthenticated()) {
+      window.location.replace(new URL("index.html", appBaseUrl).href);
+      return;
+    }
+
+    let countdownTimer;
+
+    function clearLockout() {
+      localStorage.removeItem(FAILED_ATTEMPTS_KEY);
+      localStorage.removeItem(LOCKOUT_UNTIL_KEY);
+      window.clearInterval(countdownTimer);
+      countdownTimer = undefined;
+      form.querySelectorAll("input, button").forEach(function (control) {
+        control.disabled = false;
+      });
+    }
+
+    function updateLockout() {
+      const savedLockoutUntil = localStorage.getItem(LOCKOUT_UNTIL_KEY);
+      if (savedLockoutUntil === null) return false;
+
+      const lockoutUntil = Number(savedLockoutUntil);
+      const remaining = lockoutUntil - Date.now();
+      if (!Number.isFinite(lockoutUntil) || remaining <= 0) {
+        clearLockout();
+        setMessage(document.getElementById("login-message"), "", false);
+        return false;
+      }
+
+      const totalSeconds = Math.ceil(remaining / 1000);
+      const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      form.querySelectorAll("input, button").forEach(function (control) {
+        control.disabled = true;
+      });
+      setMessage(document.getElementById("login-message"),
+        "Too many failed attempts. Locked for " + minutes + ":" + seconds, false);
+      return true;
+    }
+
+    if (updateLockout()) {
+      countdownTimer = window.setInterval(updateLockout, 1000);
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (updateLockout()) {
+        if (!countdownTimer) countdownTimer = window.setInterval(updateLockout, 1000);
+        return;
+      }
+
       const username = form.elements.username.value.trim().toLowerCase();
       const password = form.elements.password.value;
       const credentials = getCredentials();
 
       if (username !== credentials.username.toLowerCase() || password !== credentials.password) {
-        setMessage(document.getElementById("login-message"), "Those credentials did not unlock the studio.", false);
+        const previousAttempts = Number(localStorage.getItem(FAILED_ATTEMPTS_KEY));
+        const failedAttempts = Number.isSafeInteger(previousAttempts) && previousAttempts >= 0 ?
+          previousAttempts + 1 : 1;
+        localStorage.setItem(FAILED_ATTEMPTS_KEY, String(failedAttempts));
+        if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+          localStorage.setItem(LOCKOUT_UNTIL_KEY, String(Date.now() + LOCKOUT_DURATION));
+          updateLockout();
+          countdownTimer = window.setInterval(updateLockout, 1000);
+        } else {
+          setMessage(document.getElementById("login-message"), "Those credentials did not unlock the studio.", false);
+        }
         return;
       }
 
-      const rememberSession = form.elements["remember-session"].checked;
-      const currentStorage = rememberSession ? localStorage : sessionStorage;
-      const otherStorage = rememberSession ? sessionStorage : localStorage;
-      otherStorage.removeItem(SESSION_KEY);
-      currentStorage.setItem(SESSION_KEY, "true");
+      clearLockout();
+      localStorage.setItem(SESSION_KEY, "true");
       window.location.replace(new URL("index.html", appBaseUrl).href);
     });
   }
@@ -116,7 +186,7 @@
       }
 
       localStorage.setItem(CREDENTIALS_KEY, JSON.stringify({
-        username: credentials.username,
+        username: DEFAULT_CREDENTIALS.username,
         password: newPassword
       }));
       form.reset();
