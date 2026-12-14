@@ -4,27 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040b18">
-  <title>Prince AI Studio</title>
-  <link rel="stylesheet" href="auth/auth.css">
+  <title>Prince AI Studio • Multi-Platform AI Command Center</title>
+  <link rel="stylesheet" href="assets/studio.css">
 </head>
 <body>
-  <main class="auth-shell">
-    <section class="auth-card" aria-labelledby="studio-title">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">🧠</span>
-        <span>PRINCE AI STUDIO</span>
+  <div id="studio-app" class="studio-app" hidden>
+    <header class="command-header">
+      <a class="brand-block" href="index.html" aria-label="Prince AI Studio home">
+        <span class="brain-logo" aria-hidden="true">
+          <span class="brain-symbol">🧠</span>
+          <span class="play-badge">▶</span>
+        </span>
+        <span class="brand-copy">
+          <strong>PRINCE AI STUDIO</strong>
+          <span>MULTI-PLATFORM AI COMMAND CENTER</span>
+        </span>
       </a>
-      <p class="eyebrow">MULTI-PLATFORM AI COMMAND CENTER</p>
-      <h1 id="studio-title">STUDIO ACCESS GRANTED</h1>
-      <p class="intro">Your command center entry is ready.</p>
-      <button id="lock-session" class="primary-button" type="button">LOCK SESSION</button>
-    </section>
-  </main>
+      <div class="automation-brand">
+        <strong>MULTI-AGENT VIDEO &amp; SOCIAL MEDIA AUTOMATION</strong>
+        <div class="social-icons" aria-label="YouTube, Instagram, and Facebook">
+          <span class="social-icon youtube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span>
+          <span class="social-icon instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r="1"/></svg></span>
+          <span class="social-icon facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></span>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="online-pill" aria-label="Agents online"><span class="status-lights" aria-hidden="true"><i></i><i></i><i></i></span><strong>AGENTS ONLINE</strong></div>
+        <time id="ist-clock" class="clock-box" aria-label="Indian Standard Time"></time>
+      </div>
+    </header>
+
+    <div class="studio-layout">
+      <aside class="sidebar">
+        <nav class="desk-nav" aria-label="Studio desks">
+          <button class="nav-button is-active" type="button" data-desk="master" aria-current="page"><span aria-hidden="true">◉</span>Master Studio</button>
+          <button class="nav-button" type="button" data-desk="ai-meeting"><span aria-hidden="true">♟</span>AI Meeting Desk</button>
+          <button class="nav-button" type="button" data-desk="script-hook"><span aria-hidden="true">▤</span>Script &amp; Hook Desk</button>
+          <button class="nav-button" type="button" data-desk="video-prompt"><span aria-hidden="true">▣</span>Video Prompt Desk</button>
+          <button class="nav-button" type="button" data-desk="edit-cut"><span aria-hidden="true">✂</span>Edit &amp; Cut Desk</button>
+          <button class="nav-button" type="button" data-desk="thumbnail-seo"><span aria-hidden="true">▧</span>Thumbnail &amp; SEO Desk</button>
+          <button class="nav-button" type="button" data-desk="multi-upload"><span aria-hidden="true">☁</span>Multi-Platform Upload</button>
+        </nav>
+        <section class="founder-card" aria-label="Studio founder">
+          <div class="founder-crown" aria-hidden="true">♛</div>
+          <div class="founder-avatar" aria-hidden="true"><span class="laurel laurel-left">❧</span><span class="avatar-portrait">👨🏻‍💻</span><span class="laurel laurel-right">❧</span></div>
+          <strong class="founder-name">BOSS PRINCE</strong>
+          <span class="founder-role">• Studio Founder •</span>
+          <button id="lock-session" class="lock-button" type="button"><span aria-hidden="true">▣</span>Lock Session</button>
+        </section>
+      </aside>
+
+      <main id="desk-content" class="desk-content" tabindex="-1">
+        <section id="master-view" class="master-view" aria-label="Master Studio dashboard">
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-speed"><span class="kpi-icon" aria-hidden="true">ϟ</span><div><strong>0.8s AVG</strong><span>GEMINI &amp; CLAUDE <b>•</b> Ultra-Fast AI Speed</span></div></article>
+            <article class="kpi-card kpi-sync"><span class="kpi-icon" aria-hidden="true">⟳</span><div><strong>100% SYNC</strong><span>DATA PIPELINE <b>•</b> Real-Time Auto-Transfer</span></div></article>
+            <article class="kpi-card kpi-live"><span class="kpi-icon" aria-hidden="true">☁</span><div><strong>ALL LIVE</strong><span>CLOUD ENGINES <b>•</b> Zero Stuck Tasks</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel monitor-panel" aria-labelledby="monitor-heading">
+              <h1 id="monitor-heading" class="panel-heading"><span aria-hidden="true">◴</span>LIVE AI SPEED &amp; DATA SYNC MONITOR</h1>
+              <div class="agent-list">
+                <article class="agent-row agent-done" data-agent="scripter" data-status="Done" data-progress="100"><span class="agent-icon claude-icon" aria-hidden="true">✳</span><strong class="agent-name">Scripter AI<br><small>[Claude]</small></strong><span class="agent-metric"><small>Speed:</small><b>145 tok/s</b></span><span class="agent-sync"><small>Sync:</small><b>Synced -&gt; Prompt AI</b></span><span class="status-pill">✓ Done</span><span class="progress-track"><span class="progress-bar"></span></span></article>
+                <article class="agent-row agent-running" data-agent="prompt" data-status="Running" data-progress="64"><span class="agent-icon gemini-icon" aria-hidden="true">G</span><strong class="agent-name">Prompt AI<br><small>[Gemini]</small></strong><span class="agent-metric"><small>Speed:</small><b>0.7s Reply</b></span><span class="agent-sync"><small>Sync:</small><b>Pushing to Flow...</b></span><span class="status-pill">◌ Running</span><span class="progress-track"><span class="progress-bar"></span></span></article>
+                <article class="agent-row agent-active" data-agent="editor" data-status="Active" data-progress="72"><span class="agent-icon editor-icon" aria-hidden="true">▶</span><strong class="agent-name">Editor AI<br><small>[Auto-Cut]</small></strong><span class="agent-metric"><small>Speed:</small><b>3.5x Speed</b></span><span class="agent-sync"><small>Sync:</small><b>Auto-Fetching Video</b></span><span class="status-pill">≋ Active</span><span class="progress-track"><span class="progress-bar"></span></span></article>
+                <article class="agent-row agent-queued" data-agent="thumbnail" data-status="Queued" data-progress="39"><span class="agent-icon youtube-agent" aria-hidden="true">▶</span><strong class="agent-name">Thumbnail AI<br><small>[Gemini]</small></strong><span class="agent-metric"><small>Speed:</small><b>1.4s Gen</b></span><span class="agent-sync"><small>Sync:</small><b>Awaiting Cut</b></span><span class="status-pill">◷ Queued</span><span class="progress-track"><span class="progress-bar"></span></span></article>
+                <article class="agent-row agent-ready" data-agent="uploader" data-status="Ready" data-progress="100"><span class="agent-icon upload-agent" aria-hidden="true">☁</span><strong class="agent-name">Uploader AI<br><small>[3-Apps]</small></strong><span class="agent-metric"><small>Speed:</small><b>YT • IG • FB</b></span><span class="agent-sync"><small>Sync:</small><b>API Connected</b></span><span class="status-pill">✓ Ready</span><span class="progress-track"><span class="progress-bar"></span></span></article>
+              </div>
+            </section>
+            <section class="panel health-panel" aria-labelledby="health-heading">
+              <h2 id="health-heading" class="panel-heading"><span aria-hidden="true">◴</span>CLOUD SYNC &amp; FLOW HEALTH</h2>
+              <div class="health-gauge" role="img" aria-label="Zero lag, optimal sync health">
+                <div class="gauge-arc"></div><div class="gauge-ticks" aria-hidden="true"></div>
+                <div class="cloud-symbol" aria-hidden="true"><svg viewBox="0 0 100 80"><path class="cloud-outline" d="M25 59h47a17 17 0 0 0 1-34 24 24 0 0 0-45-4A18 18 0 0 0 25 59Z"/><path class="cloud-arrows" d="M40 53V36m0 0-7 7m7-7 7 7m13 10V36m0 0-7 7m7-7 7 7"/></svg></div>
+                <div class="gauge-badge">ZERO LAG <i>•</i> OPTIMAL SYNC</div>
+              </div>
+              <ul class="health-checks">
+                <li><span aria-hidden="true">✓</span><span>Gemini &amp; Claude APIs: <b>Fast &amp; Connected</b></span></li>
+                <li><span aria-hidden="true">✓</span><span>Stuck / Failed Tasks: <b>0 (Auto-Retry ON)</b></span></li>
+              </ul>
+              <div class="health-actions">
+                <button id="force-sync" class="action-button force-sync" type="button"><span aria-hidden="true">⟳</span><span>FORCE<br>SYNC ALL</span></button>
+                <button id="run-pipeline" class="action-button run-pipeline" type="button"><span aria-hidden="true">➤</span><span>RUN<br>PIPELINE</span></button>
+              </div>
+              <p id="sync-feedback" class="sync-feedback" role="status" aria-live="polite">Last sync: <time id="last-sync-time">--:--:-- IST</time></p>
+            </section>
+          </div>
+        </section>
+        <section id="desk-placeholder" class="desk-placeholder" hidden aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
   <script src="auth/auth.js"></script>
-  <script>
-    if (window.PrinceAuth.requireSession()) {
-      document.getElementById("lock-session").addEventListener("click", window.PrinceAuth.lockSession);
-    }
-  </script>
+  <script src="desks/ai-meeting.js"></script>
+  <script src="desks/script-hook.js"></script>
+  <script src="desks/video-prompt.js"></script>
+  <script src="desks/edit-cut.js"></script>
+  <script src="desks/thumbnail-seo.js"></script>
+  <script src="desks/multi-upload.js"></script>
+  <script src="assets/studio.js"></script>
 </body>
 </html>
