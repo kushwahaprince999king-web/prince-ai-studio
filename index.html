@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040b18">
+  <title>Prince AI Studio</title>
+  <link rel="stylesheet" href="auth/auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="studio-title">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🧠</span>
+        <span>PRINCE AI STUDIO</span>
+      </a>
+      <p class="eyebrow">MULTI-PLATFORM AI COMMAND CENTER</p>
+      <h1 id="studio-title">STUDIO ACCESS GRANTED</h1>
+      <p class="intro">Your command center entry is ready.</p>
+      <button id="lock-session" class="primary-button" type="button">LOCK SESSION</button>
+    </section>
+  </main>
+  <script src="auth/auth.js"></script>
+  <script>
+    if (window.PrinceAuth.requireSession()) {
+      document.getElementById("lock-session").addEventListener("click", window.PrinceAuth.lockSession);
+    }
+  </script>
+</body>
+</html>

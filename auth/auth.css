@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #eaf5ff;
+  background: #040b18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(15, 75, 135, 0.28), transparent 45%),
+    radial-gradient(ellipse at 5% 90%, rgba(12, 49, 97, 0.18), transparent 42%),
+    linear-gradient(145deg, #040b18, #08142b 56%, #040b18);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(99, 183, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 183, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  padding: 32px 18px;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(100%, 460px);
+  padding: 42px clamp(24px, 7vw, 48px) 36px;
+  border: 1px solid rgba(98, 190, 255, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(12, 29, 55, 0.88), rgba(7, 18, 38, 0.88));
+  box-shadow: 0 0 0 1px rgba(255, 201, 88, 0.05), 0 24px 80px rgba(0, 0, 0, 0.42), 0 0 42px rgba(30, 153, 255, 0.11), inset 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: #f7fbff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 205, 99, 0.65);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 197, 76, 0.16), rgba(26, 160, 255, 0.16));
+  box-shadow: 0 0 22px rgba(255, 194, 66, 0.13), 0 0 24px rgba(31, 159, 255, 0.12);
+  font-size: 21px;
+  place-items: center;
+}
+
+.eyebrow {
+  margin: 12px 0 30px;
+  color: #77caff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #f4f8ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(19px, 4vw, 23px);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+h1 span {
+  color: #f3c45d;
+}
+
+.intro {
+  margin: 10px 0 28px;
+  color: #9cacc2;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form > label:not(.remember-option) {
+  margin: 0 0 8px;
+  color: #c9d8e9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-form > input,
+.password-field input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(132, 170, 212, 0.2);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(3, 11, 25, 0.65);
+  color: #f1f7ff;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-form > input {
+  margin-bottom: 20px;
+  padding: 0 14px;
+}
+
+.password-field {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.password-field input {
+  padding: 0 68px 0 14px;
+}
+
+.auth-form input::placeholder {
+  color: #667991;
+}
+
+.auth-form input:focus {
+  border-color: #42b9ff;
+  box-shadow: 0 0 0 3px rgba(48, 177, 255, 0.12), 0 0 18px rgba(48, 177, 255, 0.08);
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 6px 0 6px 6px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #70caff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.remember-option {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: #aebdd0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.remember-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkmark {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(130, 178, 224, 0.45);
+  border-radius: 5px;
+  background: rgba(3, 11, 25, 0.7);
+  place-items: center;
+}
+
+.remember-option input:checked + .checkmark {
+  border-color: #46bdff;
+  background: #1495d5;
+  box-shadow: 0 0 12px rgba(48, 177, 255, 0.35);
+}
+
+.remember-option input:checked + .checkmark::after {
+  color: white;
+  content: "✓";
+  font-size: 12px;
+}
+
+.remember-option input:focus-visible + .checkmark,
+.primary-button:focus-visible,
+.text-link:focus-visible,
+.password-toggle:focus-visible {
+  outline: 2px solid #f3c45d;
+  outline-offset: 3px;
+}
+
+.form-message {
+  min-height: 18px;
+  margin: 0 0 9px;
+  color: #ff9a9a;
+  font-size: 12px;
+}
+
+.form-message.success {
+  color: #83e6bd;
+}
+
+.primary-button {
+  min-height: 50px;
+  border: 1px solid rgba(255, 208, 106, 0.8);
+  border-radius: 10px;
+  background: linear-gradient(105deg, #dcae4b, #f3cf78 49%, #e4b64f);
+  box-shadow: 0 0 22px rgba(247, 190, 70, 0.19), 0 5px 20px rgba(0, 0, 0, 0.2);
+  color: #101523;
+  cursor: pointer;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(247, 190, 70, 0.3), 0 5px 20px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.05);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+}
+
+.text-link {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 0;
+  color: #78caff;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.text-link:hover {
+  color: #c0e8ff;
+  text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+  .auth-card {
+    padding-top: 34px;
+    padding-bottom: 30px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+}
